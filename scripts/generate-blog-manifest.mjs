@@ -20,7 +20,7 @@ const root = path.resolve(__dirname, '..');
 // --- 配置 ---
 
 /** 白名单目录（只有这些目录下的文章允许同步到博客） */
-const WHITELIST_DIRS = ['career', 'dev-essay', 'finance', 'informal-essay'];
+const WHITELIST_DIRS = ['职业总结', '开发总结', '财务管理', '杂文'];
 
 /** 脱敏检查规则 */
 const SENSITIVITY_PATTERNS = [
@@ -282,20 +282,21 @@ function main() {
   } else {
     console.log(`  ℹ 未传入旧清单路径，无变更对比\n`);
   }
-  const oldMap = new Map(oldArticles.map((a) => [a.source, a]));
+  // 按 target 对比（而非 source）：目录改名后同一篇文章仍视为未变化，避免误报"移除+新增"
+  const oldMap = new Map(oldArticles.map((a) => [a.target, a]));
 
   // 分类：新增 / 修改 / 未变 / 移除
   const added = [];
   const modified = [];
   const unchanged = [];
   for (const a of articles) {
-    const old = oldMap.get(a.source);
+    const old = oldMap.get(a.target);
     if (!old) added.push(a);
     else if (old.hash !== a.hash) modified.push(a);
     else unchanged.push(a);
   }
-  const newSources = new Set(articles.map((a) => a.source));
-  const removed = oldArticles.filter((a) => !newSources.has(a.source));
+  const newTargets = new Set(articles.map((a) => a.target));
+  const removed = oldArticles.filter((a) => !newTargets.has(a.target));
 
   console.log('📝 [4/5] 写入新清单...\n');
   // 写入新清单
@@ -323,7 +324,7 @@ function main() {
     modified.forEach((a) => console.log(`  ~ ${a.title}  [${a.source}]`));
     console.log(`    旧 hash -> 新 hash 对比：`);
     modified.forEach((a) => {
-      const old = oldMap.get(a.source);
+      const old = oldMap.get(a.target);
       console.log(`    ${old?.hash || '????????????'} -> ${a.hash}  ${a.title}`);
     });
     console.log();

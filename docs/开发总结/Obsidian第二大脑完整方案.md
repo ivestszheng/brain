@@ -29,15 +29,15 @@ brain/
 ├── .obsidian/           # Obsidian 配置（主题、插件、快捷键）
 ├── .github/workflows/   # CI 工作流
 ├── docs/
-│   ├── career/          # 职业总结（可同步）
-│   ├── dev-essay/       # 开发总结（可同步）
-│   ├── dev-notes/       # 开发笔记（不同步）
-│   ├── diary/           # 日记（不同步）
-│   ├── finance/         # 财务管理（可同步）
-│   ├── health/          # 健康记录（不同步）
-│   ├── informal-essay/  # 杂文（可同步）
-│   ├── jottings/        # 随手记（不同步）
-│   └── projects/        # 项目复盘（不同步）
+│   ├── 职业总结/        # 职业总结（可同步）
+│   ├── 开发总结/        # 开发总结（可同步）
+│   ├── 开发笔记/        # 开发笔记（不同步）
+│   ├── 日记/            # 日记（不同步）
+│   ├── 财务管理/        # 财务管理（可同步）
+│   ├── 健康记录/        # 健康记录（不同步）
+│   ├── 杂文/            # 杂文（可同步）
+│   ├── 随手记/          # 随手记（不同步）
+│   └── 项目复盘/        # 项目复盘（不同步）
 ├── scripts/             # 同步脚本
 │   ├── generate-blog-manifest.mjs  # 清单生成器
 │   └── sync-to-blog.mjs           # 同步执行器
@@ -114,12 +114,12 @@ publish: true
 
 | 目录 | 用途 |
 |------|------|
-| `docs/career/` | 职业总结、面试复盘 |
-| `docs/dev-essay/` | 开发总结、技术文章（正式） |
-| `docs/finance/` | 财务管理 |
-| `docs/informal-essay/` | 杂文 |
+| `docs/职业总结/` | 职业总结、面试复盘 |
+| `docs/开发总结/` | 开发总结、技术文章（正式） |
+| `docs/财务管理/` | 财务管理 |
+| `docs/杂文/` | 杂文 |
 
-其余目录（`diary/`、`health/`、`jottings/`、`projects/` 等）即使标记了 `publish: true` 也不会被扫描。
+其余目录（`日记/`、`健康记录/`、`随手记/`、`项目复盘/` 等）即使标记了 `publish: true` 也不会被扫描。
 
 如需调整白名单，修改 `scripts/generate-blog-manifest.mjs` 中的 `WHITELIST_DIRS` 数组。
 
