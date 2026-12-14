@@ -21,6 +21,7 @@ brain/
 ├── scripts/             # 同步脚本
 │   ├── generate-blog-manifest.mjs  # 清单生成器
 │   └── sync-to-blog.mjs           # 同步执行器
+├── tests/               # 测试用例（node --test "tests/*.test.mjs"）
 ├── templates/           # 模板
 ├── assets/              # 静态资源
 ├── .gitignore
